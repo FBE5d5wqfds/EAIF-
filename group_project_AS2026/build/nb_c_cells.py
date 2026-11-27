@@ -172,7 +172,7 @@ def years_as_unit_p(region, period):
     return float(2 * stats.t.sf(abs(t), df=len(slopes) - 1))
 if len(hits_adj):
     conclusion = ("An investor could have earned an ESG premium only in "
-                  + " and in ".join(f"firms in {r.region}, {r.period} (+{r.coef:.1f} points of 12-month excess return per standard deviation of the Environmental score; "
+                  + " and in ".join(f"firms in {r.region}, {r.period} (+{r.coef:.2f} percentage points of 12-month excess return per standard deviation of the Environmental score; "
                                     f"Holm-adjusted p = {r.p_holm:.3f} with errors clustered by company, but p = {years_as_unit_p(r.region, r.period):.2f} with its {n_years(r.region, r.period)} formation years as the unit)"
                                     for r in hits_adj.itertuples())
                   + "; no other region or period is distinguishable from zero, so this is a plausible, not a proven, premium, and it is a cross-sectional association, not a return shown to be tradable after costs.")

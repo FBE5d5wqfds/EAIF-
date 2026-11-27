@@ -56,7 +56,8 @@ BLOCKS = [
 
     ("h1", "4. Suggested text (edit freely)"),
     ("p", "**Memo (about 140 words).** Each 1 July we ranked firms on the forecast of the model selected in (b) (linear regression, refitted each year on earlier years only), held the top decile for twelve months and charged 20 bp per unit of one-way turnover, on the full panel including firms that left (formation years 2018 to 2024). The rule earned 9.4% a year against 8.8% for the equal-weight benchmark (Sharpe 0.46 against 0.42). Floors at the 50th and 80th percentile of the Environmental score gave 9.6% and 11.4%: the floor did not cost return here, only concentration (about 19 names at the 80th percentile) and trading. This is not an ESG effect: all firms above the 80th percentile at equal weight earn 8.9%, and without formation year 2022 every rule trails the benchmark. The best rule's Sharpe advantage (+0.11, 95% interval -0.16 to +0.38) is not distinguishable from noise."),
-    ("p", "**Slide (backtest with the floor, about 1.5 minutes).** Title: \"A backtest with an ESG floor: no edge that beats noise\". Figure d1 (left) or the four-row table. One line: \"Sharpe difference to the benchmark +0.11, interval -0.16 to +0.38; the floor adds nothing by itself; the gap is one year (2022)\"."),
+    ("p", "**Slide: see the final deck (Group_8_slides_final), slide 6, and its word-for-word script in Presentation_Guide_Group_8_final.** The talk does not discuss real data; that belongs in the memo only."),
+
 
     ("h1", "5. Plain-language guide: what the notebook did"),
     ("bul", [

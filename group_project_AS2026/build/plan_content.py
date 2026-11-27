@@ -52,7 +52,7 @@ PLAN = [
         ["**1: 3 to 8 Nov**", "Finish setup (roles, group name, notebook copy). **Task (a):** audit and formation panel with 3 or more new dated features.", "Memo skeleton, data section with the simulated-data statement and licence line. Preliminary audit paragraph from the lead list.", "Slide skeleton (6 slides). Preliminary audit slide."],
         ["**2: 9 to 15 Nov**", "**Task (b):** linear model, random forest, gradient boosting, compared with the baseline.", "Pipeline and model sections. Outline of \"What would change with real data\".", "Model comparison slide."],
         ["**3: 16 to 22 Nov**", "**Task (c)** where ESG pays, **task (d)** backtest with floors and bootstrap. Then results.json and a full run in Colab. **Freeze Sun 22 Nov.**", "Results sections. Complete memo draft by Sun 22 Nov.", "ESG and backtest slides. Complete draft deck by Sun 22 Nov."],
-        ["**4: 23 to 27 Nov**", "Fixes after coaching. Teammate runs the notebook top to bottom in Colab.", "**Tue 24 Nov coaching.** Then finalise the memo (Wed to Thu). Peer evaluation.", "Adjust the deck after coaching feedback."],
+        ["**4: 23 to 27 Nov**", "Fixes after coaching. Teammate runs the notebook top to bottom in Colab.", "**Coaching (held Thu 19 Nov).** Then finalise the memo (Wed to Thu). Peer evaluation.", "Adjust the deck after coaching feedback."],
         ["**Submit**", "**Thu 26 Nov evening** (deadline Fri 27 Nov 23:59)", "", ""],
         ["**5: 28 Nov to 8 Dec**", "", "", "Final slides by Mon 7 Dec (internal: noon). Two timed rehearsals (Sat 5 Dec and Mon 7 Dec). **Present Tue 8 Dec.**"],
     ], [0.14, 0.34, 0.27, 0.25]),
@@ -158,7 +158,7 @@ BRIEF = [
         ["Thu 26 Nov", "Final memo as PDF. Peer evaluation filled in. Submit evening."],
     ], [0.18, 0.82]),
     ("h1", "Teammate C: analysis lead and slides"),
-    ("p", "The talk is **8 minutes plus about 2 minutes of questions**, so plan 6 slides, about 1 to 1.5 minutes each. The lecturer asked for one slide that explains the audit: the problems found and how we treated them."),
+    ("p", "The talk is **8 minutes plus about 2 minutes of questions**, the final deck has 8 slides (title, six content slides, closing), about 1 to 1.5 minutes per content slide. The lecturer asked for one slide that explains the audit: the problems found and how we treated them."),
     ("tbl", [
         ["Slide", "Content", "Minutes"],
         ["1", "Question and data (state: simulated, licence)", "1:00"],

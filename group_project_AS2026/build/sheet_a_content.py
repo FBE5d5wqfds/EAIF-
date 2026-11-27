@@ -49,7 +49,8 @@ BLOCKS = [
 
     ("h1", "5. Suggested text (edit freely)"),
     ("p", "**Memo, audit paragraph (about 110 words).** Before modelling, we audited all five files and found seven problems. Revenue and market cap of 28 firms were about 1,000 times too large, probably recorded in USD thousand, so we divided them by 1,000. 300 company-months appeared twice in the returns file and we kept the first row. The column Analyst_Outlook is closely tied to the next 12-month return (rank correlation 0.68, about zero for other windows), so it cannot have been known on 1 July and we excluded it. The universe file holds survivors only, so we used the full panel. Restated ESG scores behave as if they contain hindsight, so we used the point-in-time scores. Missing environmental data is not random and was flagged, not dropped."),
-    ("p", "**Slide (the audit slide the lecturer suggested).** Title: \"What we found in the data and what we did\". A table with five rows (Problem, Fix, Effect): unit error, duplicates, Analyst_Outlook, survivorship, restated scores. One line below: \"Seven problems found and treated; every feature is dated and known on 1 July.\" Speaking time about 1.5 minutes."),
+    ("p", "**Slide: see the final deck (Group_8_slides_final), slide 3, and its word-for-word script in Presentation_Guide_Group_8_final.** The talk does not discuss real data; that belongs in the memo only."),
+
 
     ("h1", "6. Plain-language guide: what the notebook did"),
     ("bul", [

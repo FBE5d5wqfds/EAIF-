@@ -29,7 +29,8 @@ BLOCKS = [
 
     ("h1", "4. Suggested text (edit freely)"),
     ("p", "**Memo (about 120 words).** We forecast each firm's 12-month total return from 30 features known on 1 July, training on formation years 2015 to 2021 and testing on 2022 to 2024. Linear regression (selected on cross-validation), a tuned random forest and tuned gradient boosting were compared with the naive training-average forecast. None beat the baseline out of sample: test RMSE is 37.20 for the baseline and 38.10, 37.93 and 37.84 for the models. The three models are within 0.05 points in cross-validation, so the selection is effectively a tie. The test years were a uniform boom (average 12-month return +21.6%, against +0.9% in training), and even after removing year averages the models show no cross-sectional skill (rank correlation about -0.02). The extra complexity of the ensembles does not pay off out of sample."),
-    ("p", "**Slide (model comparison, about 1.5 minutes).** Title: \"No model beats the naive forecast\". The four-row table (baseline, linear, random forest, boosting; train, CV, test RMSE) or figure b1 (left). One line below: \"Test years were a +21% boom; no cross-sectional skill (rank correlation -0.02)\". Say: the models learn something in training, but nothing that carries to the test years."),
+    ("p", "**Slide: see the final deck (Group_8_slides_final), slide 4, and its word-for-word script in Presentation_Guide_Group_8_final.** The talk does not discuss real data; that belongs in the memo only."),
+
 
     ("h1", "5. Plain-language guide: what the notebook did"),
     ("bul", [

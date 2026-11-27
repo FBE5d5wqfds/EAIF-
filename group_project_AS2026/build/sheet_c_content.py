@@ -4,7 +4,7 @@ TITLE = "Task (c): results sheet and plain-language guide"
 SUB = "Where does ESG pay? For the memo and the slides (Laurin). Updated 4 November 2026 from the executed notebook. Group_8."
 BLOCKS = [
     ("h1", "1. The result in four sentences"),
-    ("p", "We related the previous fiscal year's **Environmental score** (standardised within each year) to the **next 12 months' excess return**, region by region and for formation years before 2021 and from 2021, comparing each firm with same-industry firms of the same year. Pooled over all regions there is nothing. Region by region, exactly **one cell** stands out: **Europe, from 2021**, where a firm one standard deviation (about 17 points) higher on the score was associated with about **+3.1 percentage points** more 12-month excess return (95% interval 1.2 to 5.0; Holm-adjusted p = 0.018). No other region-period cell is distinguishable from zero. The evidence rests on only four formation years: with years as the unit instead of firms, p is about 0.09, so we call it a plausible premium, not a proven one. The restated scores, which behave as if they contain hindsight, give higher estimates everywhere and more significant cells before the correction; after it they, too, keep only Europe from 2021 (+4.88)."),
+    ("p", "We related the previous fiscal year's **Environmental score** (standardised within each year) to the **next 12 months' excess return**, region by region and for formation years before 2021 and from 2021, comparing each firm with same-industry firms of the same year. Pooled over all regions there is nothing. Region by region, exactly **one cell** stands out: **Europe, from 2021**, where a firm one standard deviation (about 17 points) higher on the score was associated with **+3.08 percentage points** more 12-month excess return (95% interval 1.2 to 5.0; Holm-adjusted p = 0.018). No other region-period cell is distinguishable from zero. The evidence rests on only four formation years: with years as the unit instead of firms, p is about 0.09, so we call it a plausible premium, not a proven one. The restated scores, which behave as if they contain hindsight, give higher estimates everywhere and more significant cells before the correction; after it they, too, keep only Europe from 2021 (+4.88)."),
     ("h1", "2. The table (percentage points of 12-month excess return per 1 standard deviation of the score; standard error in brackets)"),
     ("tbl", [
         ["Region", "Point-in-time, before 2021", "Point-in-time, from 2021", "Restated, before 2021", "Restated, from 2021"],
@@ -36,8 +36,9 @@ BLOCKS = [
     ]),
 
     ("h1", "4. Suggested text (edit freely)"),
-    ("p", "**Memo (about 130 words).** We estimated, for each region and for formation years before and from 2021, the relation between the previous fiscal year's Environmental score (standardised within year) and the next 12 months' excess return, comparing each firm with same-industry firms of the same year (standard errors clustered by company, Holm correction across the 14 cells). Pooled over regions the relation is indistinguishable from zero. An investor could have earned an ESG premium only in Europe from 2021: about +3.1 percentage points per standard deviation of the score (Holm-adjusted p = 0.018), found in 1 of 14 cells and resting on four formation years (p about 0.09 with years as the unit). Restated scores, which behave as if they contain hindsight, give higher estimates everywhere and more significant cells before the correction."),
-    ("p", "**Slide (where ESG pays, about 1.25 minutes).** Title: \"ESG paid in one place: Europe from 2021\". Figure c1 (or a table of the 14 cells with Europe from 2021 highlighted). One line: \"1 of 14 cells; +3.1 points per standard deviation; restated scores look stronger (hindsight)\"."),
+    ("p", "**Memo (about 130 words).** We estimated, for each region and for formation years before and from 2021, the relation between the previous fiscal year's Environmental score (standardised within year) and the next 12 months' excess return, comparing each firm with same-industry firms of the same year (standard errors clustered by company, Holm correction across the 14 cells). Pooled over regions the relation is indistinguishable from zero. An investor could have earned an ESG premium only in Europe from 2021: +3.08 percentage points per standard deviation of the score (Holm-adjusted p = 0.018), found in 1 of 14 cells and resting on four formation years (p about 0.09 with years as the unit). Restated scores, which behave as if they contain hindsight, give higher estimates everywhere and more significant cells before the correction."),
+    ("p", "**Slide: see the final deck (Group_8_slides_final), slide 5, and its word-for-word script in Presentation_Guide_Group_8_final.** The talk does not discuss real data; that belongs in the memo only."),
+
 
     ("h1", "5. Plain-language guide: what the notebook did"),
     ("bul", [
@@ -65,7 +66,7 @@ BLOCKS = [
         "Say \"associated with\", never \"earned\" without the caveat that it is not a tradable return.",
         "Four formation years: do not call it proven. The intervals in the figure are unadjusted for the 14 cells.",
         "The cutoff \"from 2021\" is by formation year (agreed in the coaching).",
-        "The 3.1 points are per standard deviation of the score (about 17 points), not per score point.",
+        "The 3.08 percentage points are per standard deviation of the score (about 17 points), not per score point.",
         "Numbers come from the run of 4 November.",
     ]),
 ]

@@ -125,12 +125,12 @@ const sx = 7.75, sw = 2.35, sh = 2.45, gap = 0.3;
 statCard(s, "stat-firms", sx, 1.6, sw, sh, "1,376", "firms, fiscal years 2012 to 2025 (389 leave early)");
 statCard(s, "stat-months", sx + sw + gap, 1.6, sw, sh, "84 months", "backtest, July 2018 to June 2025 (rules after costs)");
 statCard(s, "stat-files", sx, 1.6 + sh + gap, sw, sh, "5 files", "firm-year panel, restated ESG scores, monthly returns, factors, current universe");
-statCard(s, "stat-sim", sx + sw + gap, 1.6 + sh + gap, sw, sh, "Simulated", "no real firms: the exercise tests our method, not the market", DK);
+statCard(s, "stat-sim", sx + sw + gap, 1.6 + sh + gap, sw, sh, "Simulated", "course dataset, cited with its CC BY 4.0 licence at the bottom of every slide", DK);
 s.addNotes(
   "About 55 seconds. We asked four questions: can the data be trusted, can a model forecast twelve-month returns better than the average, " +
   "where (if anywhere) was the Environmental score associated with higher returns, and does a trading rule with costs and an ESG floor beat an equal-weight benchmark. " +
   "The data is simulated by the course: 1,376 firms over fiscal years 2012 to 2025, five files; our backtest covers 84 months, July 2018 to June 2025. " +
-  "Because it is simulated, the exercise tests our method, not how ESG behaves in real markets. The dataset is cited at the bottom of every slide with its CC BY 4.0 licence."
+  "The data is simulated by the course; it is cited at the bottom of every slide with its CC BY 4.0 licence."
 );
 
 // ---------------------------------------------------------------- slide 3: audit and pipeline
@@ -186,14 +186,14 @@ pres.addSection({ title: "Results" });
 s = pres.addSlide({ masterName: "G8_CONTENT", sectionTitle: "Results" });
 s.addText("No model beats the naive forecast out of sample", { placeholder: "title" });
 badge(s, 4);
-const models = ["Naive mean (baseline)", "Linear regression (selected)", "Random forest (tuned)", "Gradient boosting (tuned)"];
+const models = ["Naive forecast (training average)", "Linear regression (selected)", "Random forest (tuned)", "Gradient boosting (tuned)"];
 s.addChart(pres.charts.BAR, [
   { name: "Train RMSE", labels: models, values: [29.16, 28.73, 28.11, 28.28] },
   { name: "Cross-validation RMSE", labels: models, values: [29.16, 28.88, 28.92, 28.90] },
   { name: "Test RMSE (2022-2024)", labels: models, values: [37.20, 38.10, 37.93, 37.84] },
 ], {
-  x: MX, y: 1.45, w: 7.6, h: 5.35, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
-  chartColors: [HEX.accent4, HEX.dk2, HEX.dk1],
+  x: MX, y: 1.45, w: 7.6, h: 4.8, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
+  chartColors: [HEX.accent4, HEX.accent5, HEX.dk2],
   showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelFontFace: "+mn-lt", dataLabelColor: HEX.dk1, dataLabelFormatCode: "0.0",
   catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: HEX.dk1,
   valAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", valAxisLabelColor: HEX.dk2, valAxisMinVal: 0, valAxisMaxVal: 45, valAxisMajorUnit: 10,
@@ -203,15 +203,19 @@ s.addChart(pres.charts.BAR, [
   showLegend: true, legendPos: "t", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
   showTitle: false, objectName: "model-chart", altText: "Train, cross-validation and test RMSE of four models",
 });
+s.addText([
+  { text: "Naive forecast: ", options: { bold: true } },
+  { text: "predict the training-years average 12-month return (+0.9%) for every firm; a model is only useful if it beats this. Yellow = the naive forecast's test error, the bar every model must beat. RMSE = typical forecast error." },
+], { x: MX, y: 6.27, w: 7.6, h: 0.65, fontSize: 10.5, color: C.text2, margin: 0, valign: "top", isTextBox: true, objectName: "model-caption" });
 const rx = 8.6, rw = W - MX - rx;
 statCard(s, "stat-naive", rx, 1.45, rw, 1.45, "Naive wins: 37.2", "test error of the naive forecast vs 37.8 to 38.1 for the models; errors this large cannot size or rank positions", { ...DK, bigSize: 28, bigH: 0.5 });
 statCard(s, "stat-boom", rx, 3.05, rw, 1.45, "+21.6% vs +0.9%", "mean 12-month return, test vs training years; a naive forecast that knew each test year's mean scores 30.9, not 37.2", { bigSize: 26, bigH: 0.5 });
 statCard(s, "stat-tie", rx, 4.65, rw, 1.45, "Tie: 0.05", "the three models are within 0.05 RMSE points in cross-validation; test rank correlation about -0.02: no ranking skill", { bigSize: 26, bigH: 0.5 });
 s.addText("The extra complexity of the ensembles does not pay off out of sample.", { x: rx, y: 6.2, w: rw, h: 0.6, fontSize: 14, bold: true, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "model-verdict" });
 s.addNotes(
-  "About 1 minute 10. We compared linear regression with a tuned random forest and tuned gradient boosting, every model next to the naive forecast, which predicts the training average for every firm. " +
+  "About 1 minute 10. We compared linear regression with a tuned random forest and tuned gradient boosting, every model next to the naive forecast. The naive forecast simply predicts the average return of the training years, plus 0.9 percent, for every firm; a model is only useful if it beats that. " +
   "The ensembles were tuned by company-grouped cross-validation inside 2015 to 2021; linear regression has nothing to tune. Cross-validation selects linear regression, but the three models are within 0.05 points: a tie. " +
-  "On the test years, 2022 to 2024, no model beats the naive forecast: 37.2 for the baseline against 37.8 to 38.1. " +
+  "On the test years, 2022 to 2024, no model beats the naive forecast: 37.2 for the naive forecast, the yellow bar, against 37.8 to 38.1. " +
   "Why is the test error so much higher than in cross-validation? Mainly because the test years were strong: a mean twelve-month return of 21.6% against 0.9% in training. " +
   "And the forecasts do not rank firms either: the rank correlation is about minus 0.02 and changes sign across years. An error of 37 to 38 points means these forecasts cannot size or rank positions. So the extra complexity of the ensembles does not pay off."
 );
@@ -220,34 +224,35 @@ s.addNotes(
 s = pres.addSlide({ masterName: "G8_CONTENT", sectionTitle: "Results" });
 s.addText("Environmental score: only Europe from 2021 stands out", { placeholder: "title" });
 badge(s, 5);
-const regions = ["Africa", "Asia", "Europe", "Latin America", "Middle East", "North America", "Oceania"];
+const esg = [["Africa", 0.749, -2.05, 3.55], ["Asia", 0.394, -1.48, 2.27], ["Europe", 3.079, 1.20, 4.96], ["Latin America", -2.939, -6.19, 0.31],
+  ["Middle East", 0.280, -2.79, 3.35], ["North America", -0.615, -2.95, 1.72], ["Oceania", -0.802, -3.41, 1.81]];
+fs.writeFileSync(path.join(HERE, "esg_ci.json"), JSON.stringify(esg));   // read by post_charts.py for the interval lines
+const fmt = (v) => (v >= 0 ? "+" : "-") + Math.abs(v).toFixed(2);
 s.addChart(pres.charts.BAR, [
-  { name: "Formation years before 2021", labels: regions, values: [-0.07, 0.15, 0.47, -1.19, -0.92, -0.40, -0.24] },
-  { name: "Formation years from 2021", labels: regions, values: [0.75, 0.39, 3.08, -2.94, 0.28, -0.61, -0.80] },
+  { name: "Formation years from 2021", labels: esg.map((r) => `${r[0]}  ${fmt(r[1])}`), values: esg.map((r) => r[1]) },
 ], {
-  x: MX, y: 1.45, w: 7.6, h: 4.85, barDir: "bar", barGrouping: "clustered", barGapWidthPct: 50,
-  chartColors: [HEX.accent4, HEX.dk2],
-  showValue: true, dataLabelPosition: "outEnd", dataLabelFontSize: 11, dataLabelFontFace: "+mn-lt", dataLabelColor: HEX.dk1, dataLabelFormatCode: "+0.00;-0.00",
-  catAxisLabelFontSize: 12, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: HEX.dk1, catAxisOrientation: "maxMin", catAxisLabelPos: "low",
-  valAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", valAxisLabelColor: HEX.dk2, valAxisMinVal: -4, valAxisMaxVal: 4, valAxisMajorUnit: 1,
-  showValAxisTitle: true, valAxisTitle: "pp of 12-month excess return per 1 SD (about 17 score points) of the Environmental score", valAxisTitleFontSize: 10, valAxisTitleFontFace: "+mn-lt", valAxisTitleColor: HEX.dk2,
+  x: MX, y: 1.45, w: 7.6, h: 4.45, barDir: "bar", barGrouping: "clustered", barGapWidthPct: 70,
+  chartColors: [HEX.dk2],
+  showValue: false,
+  catAxisLabelFontSize: 13, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: HEX.dk1, catAxisOrientation: "maxMin", catAxisLabelPos: "low",
+  valAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", valAxisLabelColor: HEX.dk2, valAxisMinVal: -7, valAxisMaxVal: 6, valAxisMajorUnit: 1,
+  showValAxisTitle: true, valAxisTitle: "pp of 12-month excess return per 1 SD (about 17 score points), formation years from 2021", valAxisTitleFontSize: 10, valAxisTitleFontFace: "+mn-lt", valAxisTitleColor: HEX.dk2,
   valGridLine: { color: HEX.accent4, size: 0.5 }, catGridLine: { style: "none" },
-  showLegend: true, legendPos: "t", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
-  objectName: "esg-chart", altText: "Point-in-time estimates by region and period",
+  showLegend: false,
+  objectName: "esg-chart", altText: "Point-in-time estimates by region, formation years from 2021, with 95% confidence intervals",
 });
-s.addText("Point-in-time scores vs same-industry, same-year peers; errors clustered by firm. CI = 95% confidence interval, not adjusted for the 14 cells. Holm = a stricter bar because 14 cells are tested: only Europe from 2021 passes. SD = standard deviation (about 17 score points).", {
-  x: MX, y: 6.3, w: 7.6, h: 0.65, fontSize: 10.5, color: C.text2, margin: 0, valign: "top", isTextBox: true, objectName: "esg-caption",
-});
-s.addText("95% CI +1.2 to +5.0", { x: 4.97, y: 3.77, w: 2.25, h: 0.22, fontSize: 11, bold: true, color: C.text1, align: "left", valign: "middle", margin: 0, isTextBox: true, objectName: "ci-europe" });
-s.addText("95% CI -6.2 to +0.3", { x: 2.7, y: 4.29, w: 2.15, h: 0.22, fontSize: 11, bold: true, color: C.background1, align: "right", valign: "middle", margin: 0, isTextBox: true, objectName: "ci-latam" });
-statCard(s, "stat-eu", rx, 1.45, rw, 1.45, "+3.1 pp", "percentage points of 12-month excess return vs industry peers per +1 SD of the score, Europe from 2021; 95% CI 1.2 to 5.0", { ...DK, bigSize: 28, bigH: 0.5 });
+s.addText([
+  { text: "Before 2021: ", options: { bold: true } },
+  { text: "no region is distinguishable from zero (Europe +0.47). Yellow = Europe from 2021, the only cell that passes the Holm correction (a stricter bar because 14 region-period cells are tested). Lines = 95% confidence intervals. Firms are compared with same-industry, same-year peers. SD = standard deviation." },
+], { x: MX, y: 5.95, w: 7.6, h: 0.95, fontSize: 10.5, color: C.text2, margin: 0, valign: "top", isTextBox: true, objectName: "esg-caption" });
+statCard(s, "stat-eu", rx, 1.45, rw, 1.45, "+3.08 pp", "percentage points of 12-month excess return vs industry peers per +1 SD of the score, Europe from 2021; 95% CI 1.20 to 4.96", { ...DK, bigSize: 28, bigH: 0.5 });
 statCard(s, "stat-p", rx, 3.05, rw, 1.45, "p 0.018 / 0.09", "significant after Holm with firm-clustered errors (0.018); not with the 4 years as the unit (0.09, uncorrected): plausible, not proven", { bigSize: 26, bigH: 0.5 });
 statCard(s, "stat-restated", rx, 4.65, rw, 1.45, "+4.88 vs +3.08", "restated vs point-in-time scores: the restated ones behave as if they contain hindsight; investors only had point-in-time", { bigSize: 26, bigH: 0.5 });
 s.addText("An association found after looking at 14 cells, not a return shown to be tradable after costs.", { x: rx, y: 6.2, w: rw, h: 0.6, fontSize: 14, bold: true, color: C.text1, margin: 0, valign: "middle", isTextBox: true, objectName: "esg-verdict" });
 s.addNotes(
   "About 1 minute 20. We related the previous fiscal year's Environmental score, standardised within year, to the next twelve months' excess return, region by region, before and from 2021, " +
-  "always comparing a firm with industry peers of the same year. Pooled over all regions, nothing is distinguishable from zero. Region by region, exactly one cell stands out: Europe from 2021, " +
-  "about plus 3.1 percentage points per standard deviation of the score, which is about 17 score points. The second-longest bar, Latin America from 2021, is not distinguishable from zero: its interval runs from minus 6.2 to plus 0.3. After the Holm correction for the 14 cells it is still significant, p = 0.018. " +
+  "always comparing a firm with industry peers of the same year. Pooled over all regions, nothing is distinguishable from zero. Before 2021 no region is distinguishable from zero, so the chart shows the formation years from 2021. One cell stands out, in yellow: Europe from 2021, " +
+  "plus 3.08 percentage points per standard deviation of the score, which is about 17 score points; its 95% interval, the black line, runs from 1.20 to 4.96 and excludes zero. The second-longest bar, Latin America, is not distinguishable from zero: its interval runs from minus 6.19 to plus 0.31 and includes zero. After the Holm correction for the 14 cells it is still significant, p = 0.018. " +
   "But that p-value treats firms as independent; with the four formation years as the unit the p-value is about 0.09, before any correction for the fourteen cells, and the cell was singled out after looking at all fourteen. So: plausible, not proven, and an association rather than a tradable return. " +
   "The restated scores give higher estimates everywhere, 4.88 for Europe, because what the restatement added correlates with later returns: they behave as if they contain hindsight."
 );
@@ -266,16 +271,17 @@ s.addChart(pres.charts.LINE, [
   { name: "Floor 80th percentile", labels: mlab, values: cum(3) },
   { name: "Equal-weight benchmark (no cost)", labels: mlab, values: cum(4) },
 ], {
-  x: MX, y: 1.45, w: 7.0, h: 5.35, lineSize: 2, lineDataSymbol: "none",
-  chartColors: [HEX.dk2, HEX.accent5, "D9A400", HEX.dk1],
+  x: MX, y: 1.45, w: 7.0, h: 4.95, lineSize: 2, lineDataSymbol: "none",
+  chartColors: [HEX.dk2, HEX.accent5, HEX.accent2, HEX.dk1],
   catAxisLabelFrequency: 12, catAxisLabelFontSize: 11, catAxisLabelFontFace: "+mn-lt", catAxisLabelColor: HEX.dk1, catAxisLabelRotate: 0,
   valAxisLabelFontSize: 11, valAxisLabelFontFace: "+mn-lt", valAxisLabelColor: HEX.dk2, valAxisMinVal: 0.8, valAxisMaxVal: 2.2, valAxisMajorUnit: 0.2, valAxisLabelFormatCode: "0.0",
   showValAxisTitle: true, valAxisTitle: "Value of 1 invested in July 2018 (rules after costs)", valAxisTitleFontSize: 11, valAxisTitleFontFace: "+mn-lt", valAxisTitleColor: HEX.dk2,
-  showCatAxisTitle: true, catAxisTitle: "Month; rules pay 20 bp per unit of one-way turnover", catAxisTitleFontSize: 11, catAxisTitleFontFace: "+mn-lt", catAxisTitleColor: HEX.dk2,
+  showCatAxisTitle: true, catAxisTitle: "Month (formation years 2018 to 2024, held July to June)", catAxisTitleFontSize: 11, catAxisTitleFontFace: "+mn-lt", catAxisTitleColor: HEX.dk2,
   valGridLine: { color: HEX.accent4, size: 0.5 }, catGridLine: { style: "none" },
   showLegend: true, legendPos: "t", legendFontSize: 11, legendFontFace: "+mn-lt", legendColor: HEX.dk1,
   objectName: "backtest-chart", altText: "Cumulative value of the three rules and the benchmark",
 });
+s.addText("Yellow = the best rule (floor at the 80th percentile); black = equal-weight benchmark. Rules pay 20 bp per unit of one-way turnover.", { x: MX, y: 6.45, w: 7.0, h: 0.45, fontSize: 10.5, color: C.text2, margin: 0, valign: "top", isTextBox: true, objectName: "backtest-caption" });
 const bx = 7.95, bw = W - MX - bx;
 s.addTable(tableRows(["Rule (84 months)", "Return (% p.a.)", "Volatility (% p.a.)", "Sharpe", "Turnover"], [
   ["No floor", "9.39", "16.80", "0.457", "0.70"],
@@ -298,51 +304,50 @@ s.addNotes(
 );
 
 // ---------------------------------------------------------------- slide 7: real data
-pres.addSection({ title: "Real data and recommendation" });
-s = pres.addSlide({ masterName: "G8_CONTENT", sectionTitle: "Real data and recommendation" });
-s.addText("What would change with real data", { placeholder: "title" });
+pres.addSection({ title: "Recommendation" });
+s = pres.addSlide({ masterName: "G8_CONTENT", sectionTitle: "Recommendation" });
+s.addText("Our recommendation: do not invest on this evidence", { placeholder: "title" });
 badge(s, 7);
-s.addText("Still to solve after an audit like ours", { x: MX, y: 1.4, w: 5.6, h: 0.4, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true });
-const issues = [
-  ["Raters disagree", "Six major raters correlate only 0.38 to 0.71, average 0.54 (Berg, Kölbel and Rigobon, 2022); we had one score"],
-  ["Point-in-time history", "Vendors rewrite past scores; here the restatement lifted Europe from 2021 from +3.08 to +4.88"],
-  ["Survivorship is harder to see", "No file gives itself away and delisting returns go missing; survivors only flattered our 2018 to 2024 benchmark by 0.46 points a year"],
-  ["Costs are not a constant", "Spread, liquidity and order size; even a flat 20 bp cost 0.28 to 0.33 points a year"],
+s.addText("What we learned", { x: MX, y: 1.4, w: 6.0, h: 0.4, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true });
+const lessons = [
+  ["Check the data before any model", "One column carried next year's return; it alone would have produced a false forecasting edge (error 29.1 instead of 37.6)"],
+  ["Complexity did not buy accuracy", "No model beat the simple average forecast; tree ensembles did no better than a linear model"],
+  ["The ESG signal is weak and local", "Only Europe from 2021, +3.08 pp, on four years of data: plausible, not proven"],
+  ["An ESG floor is not a free lunch", "Its extra return came mostly from a few stocks in one year (2022); the floor itself added nothing"],
 ];
-issues.forEach(([a, b], i) => {
-  const y = 1.9 + i * 1.02;
+lessons.forEach(([a, b], i) => {
+  const y = 1.9 + i * 1.0;
   circleNum(s, i + 1, MX, y + 0.03, 0.38);
   s.addText([{ text: a, options: { bold: true, breakLine: true } }, { text: b, options: { fontSize: 13 } }], {
-    x: MX + 0.55, y, w: 5.05, h: 0.95, fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: `issue-${i + 1}`,
+    x: MX + 0.55, y, w: 5.75, h: 0.95, fontSize: 14, color: C.text1, margin: 0, valign: "top", isTextBox: true, objectName: `lesson-${i + 1}`,
   });
 });
-const tx = 6.55, tw = W - MX - tx;
-s.addText("Would our conclusions survive?", { x: tx, y: 1.4, w: tw, h: 0.4, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true });
-s.addTable(tableRows(["Our conclusion", "On real data"], [
-  ["No model beats the naive forecast", "Likely survives: we found no skill with 7 training years; any real gain would be small"],
-  ["Our data checks (cross-column, return windows, publication dates)", "The checks survive; the specific errors do not"],
-  ["Survivors-only and restated data flatter results", "Direction survives, size does not"],
-  ["Europe from 2021: an association", "Not as an investable signal: the starter notebook says one real link was planted; real data gives no such hint (1 of 14 cells, p 0.09 by year)"],
-  ["No backtest edge; the floor cost no return", "No edge survives. The floor may not stay free: its gain came mostly from formation year 2022, and real high-score firms cluster in sectors"],
-], { boldFirst: false }), {
-  x: tx, y: 1.9, w: tw, colW: [2.6, 3.58], fontSize: 12, rowH: 0.5, margin: [0.03, 0.08, 0.03, 0.08],
-  border: { type: "solid", pt: 0.5, color: HEX.accent4 }, valign: "middle", objectName: "survive-table",
-});
+const tx = 7.25, tw = W - MX - tx;
+card(s, "conditions-card", tx, 1.4, tw, 3.6, C.background2);
+s.addText("What would change our mind", { x: tx + 0.3, y: 1.55, w: tw - 0.6, h: 0.45, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true });
+s.addText([
+  { text: "The Europe effect holds on the next years of data", options: { bullet: true, breakLine: true } },
+  { text: "A model forecasts better than the simple average on years it has not seen", options: { bullet: true, breakLine: true } },
+  { text: "A rule beats the benchmark by more than random portfolios of the same size do", options: { bullet: true, breakLine: true } },
+  { text: "The advantage does not depend on a single year", options: { bullet: true } },
+], { x: tx + 0.3, y: 2.1, w: tw - 0.6, h: 3.5, fontSize: 14, color: C.text1, margin: 0, valign: "top", paraSpaceAfter: 8, isTextBox: true, objectName: "conditions" });
 card(s, "recommendation", MX, 6.05, W - 2 * MX, 0.8, C.text1);
 s.addText([
   { text: "Recommendation: ", options: { bold: true, color: C.accent2 } },
-  { text: "we would not allocate on this evidence. First: several raters, dated vintages, delisting returns, realistic costs and a replication of the Europe result.", options: { color: C.background1 } },
+  { text: "do not allocate capital to an ESG-score or model-based rule now; revisit only if the Europe effect holds out of sample.", options: { color: C.background1 } },
 ], { x: MX + 0.3, y: 6.05, w: W - 2 * MX - 0.6, h: 0.8, fontSize: 15, margin: 0, valign: "middle", isTextBox: true });
 s.addNotes(
-  "About 1 minute 10. What would change with real data? Four things remain hard after an audit like ours. Raters disagree: six major raters correlate only 0.38 to 0.71, so a result for one rater may not hold for another. " +
-  "Vendors rewrite past scores, and we saw how much a restatement can flatter a result. Survivorship is harder to see in real files, and costs depend on spread, liquidity and order size. " +
-  "Which conclusions survive? That no model beats the naive forecast likely survives. Our checks survive, not the specific errors. Survivorship and restatement bias survive in direction, not in size. " +
-  "The Europe result does not survive as a signal: here the course's starter notebook told us that one genuine relationship was planted; with real data nobody tells you that, and one cell of fourteen with p 0.09 by year cannot be told apart from chance. " +
-  "Nor would the floor necessarily stay free: most of its gain came from one formation year, 2022, and real high-score firms cluster in certain sectors, so a floor becomes a sector bet. So our recommendation: we would not allocate on this evidence."
+  "About 1 minute 10. So what do we recommend to the investment committee? Do not invest on this evidence. Four things we learned. " +
+  "First, check the data before building any model: one column carried next year's return, and on its own it would have produced a forecasting edge that does not exist. " +
+  "Second, complexity did not buy accuracy: no model beat the simple average forecast, and the tree models did no better than a linear one. " +
+  "Third, the ESG signal is weak and local: only European firms from 2021, plus 3.08 percentage points, on four years of data. Plausible, not proven. " +
+  "Fourth, an ESG floor is not a free lunch: its extra return came mostly from a few stocks in one year, and holding all high-score firms earns about the market. " +
+  "What would change our mind? If the Europe effect holds on the next years of data, if a model forecasts better than the simple average on years it has not seen, if a rule beats the benchmark by more than random portfolios of the same size do, and if that advantage does not depend on a single year. " +
+  "Until then, our recommendation is: do not allocate."
 );
 
 // ---------------------------------------------------------------- slide 8: closing (dark)
-s = pres.addSlide({ masterName: "G8_DARK", sectionTitle: "Real data and recommendation" });
+s = pres.addSlide({ masterName: "G8_DARK", sectionTitle: "Recommendation" });
 s.addText("Conclusion", { x: MX, y: 1.35, w: 9.5, h: 0.4, fontSize: 16, color: C.accent2, margin: 0, isTextBox: true });
 s.addText("We would not allocate on this evidence", { x: MX, y: 1.85, w: 10.2, h: 1.0, fontSize: 40, bold: true, color: C.background1, margin: 0, valign: "top", isTextBox: true, objectName: "closing-title" });
 [["01", "Seven data problems found and treated; one column would have faked a forecasting edge"],
