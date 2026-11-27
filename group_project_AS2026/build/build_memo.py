@@ -248,8 +248,8 @@ table([
 ], [4.2, 3.6, 9.2], caption=None)
 
 head("6  Group members and roles")
-para("Beyeler Fabian: [role(s), to be agreed]. Lussi Laurin: [role(s), to be agreed]. Griessen Jan: [role(s), to be agreed]. "
-     "The four roles (data, modelling, analysis and writing lead) are covered between us; every member can explain every step.")
+para("**Beyeler Fabian:** data, modelling and analysis lead: data audit, pipeline, models, ESG analysis, backtest, notebook and results.json. "
+     "**Lussi Laurin:** writing lead for this memo. **Griessen Jan:** presentation lead: slides and talk. Every member can explain every step of the analysis.")
 
 # ============================================================ APPENDIX
 page_break()
@@ -336,7 +336,9 @@ head("A7  Reproducibility, references and use of AI")
 para("Notebook: Group_8_notebook.ipynb (runs top to bottom in Colab; fixed random seeds and fixed cross-validation groups). results.json is written by its last cell.", size=9)
 para("Berg, F., Kölbel, J. F. and Rigobon, R. (2022). Aggregate Confusion: The Divergence of ESG Ratings. *Review of Finance* 26(6), 1315-1344. https://doi.org/10.1093/rof/rfac033", size=9)
 para("Simulated ESG and stock-return dataset, EAIF course, Autumn Semester 2026, CC BY 4.0. https://github.com/umatter/EDFB/tree/main/data/esg2026", size=9)
-para("[AI use: state briefly how AI tools were used, as agreed in the group.]", size=9)
+para("**Use of AI.** As encouraged in the course, we used an AI assistant (Claude, Anthropic) to help draft and review code, check numbers against the notebook, "
+     "and draft and edit text and slides. All analyses were run, checked and approved by the group; every number in this memo comes from the submitted notebook, "
+     "and the group takes full responsibility for the content.", size=9)
 
 doc.core_properties.title = "Group_8 decision memo: should we invest on ESG scores or a stock-picking model?"
 doc.core_properties.author = "Group_8"
