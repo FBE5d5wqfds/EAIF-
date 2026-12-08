@@ -11,7 +11,7 @@ https://github.com/umatter/EDFB/tree/main/data/esg2026; a copy is in `../data/es
 | `presentation/` | `Group_8_slides.pdf` (due 7 Dec 2026) and `.pptx` with speaker notes: 8 slides, BFH style, coaching feedback of 19 Nov 2026 applied |
 | `notebook/` | `Group_Work_AS_2026_solution.ipynb`: identical to the submitted notebook; kept because the Colab button in the submitted notebook links to this path |
 | `results_sheets/` | One PDF per task (a to d): results, meaning for an investor, plain-language guide, likely questions; `figures/` holds the notebook's figures used in the memo and slides |
-| `docs/` | Assignment handouts and data description, group plan, team briefing, coaching questions, checklist and explainer, `Outline_for_Laurin_Group_8` and `Presentation_Guide_Group_8.pdf` (script and Q&A for the talk), `Group_8_QA_answers.md/.pdf` (answers to the likely lecturer questions) |
+| `docs/` | Assignment handouts and data description, group plan, team briefing, coaching questions, checklist and explainer, `Outline_for_Laurin_Group_8` and `Presentation_Guide_Group_8.pdf` (script and Q&A for the talk), `Group_8_QA_answers.md/.pdf` (answers to the likely lecturer questions), `Group_8_Methods_Explained.md/.pdf` (plain-language explainer of model choice, regression and tests, backtest) |
 | `build/` | Sources that build the notebook cells, every PDF, the memo and the deck (see below); `assets/` holds the fonts, logo and memo cover |
 
 Open the notebook in Colab:
@@ -39,4 +39,8 @@ The memo is built by `build/build_memo.py` (python-docx; exported to PDF in Word
 
 `docs/Presentation_Guide_Group_8.pdf` (built by `build/build_guide.py` from `build/guide_content.py`): every decision and who set it, the eight slides one by one (with a picture of each), the script for three speakers (Jan slides 1-3, Fabian 4-6, Laurin 7-8) and the questions to expect. It reads the slide pictures from `presentation/Group_8_slides.pdf`.
 
-`docs/Group_8_QA_answers.pdf` (built by `build/build_qa.py OUT_DIR` from `docs/Group_8_QA_answers.md`, the single source of the text): answers with explanations to the two lists of likely lecturer questions. Numbers marked [post-check] were computed on 3 Dec 2026 with the notebook's own code and are not in the submission.
+`docs/Group_8_QA_answers.pdf` (built by `build/build_qa.py OUT_DIR` from `docs/Group_8_QA_answers.md`, the single source of the text): answers with explanations to the two lists of likely lecturer questions. Numbers marked [post-check] were computed on 3 and 8 Dec 2026 with the notebook's own code and are not in the submission.
+
+`docs/Group_8_Methods_Explained.pdf` (built by `build/build_methods.py OUT_DIR` from `docs/Group_8_Methods_Explained.md`): a 7-page
+plain-language explainer of tasks (b), (c) and (d), told as advisors answering the client's investment committee, with a "How to say it" box per part. Both Markdown documents are converted by
+`build/md2bfh.py` (headings, tables, lists, `>` callout boxes) and rendered with `build/renderbfh.py`.

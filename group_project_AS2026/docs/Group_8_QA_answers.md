@@ -82,6 +82,129 @@ Correct these politely if they come up. Each one is a chance to show you know yo
 
 ---
 
+## E. The Environmental score, explained
+
+The numbers in this section marked **[post-check]** were computed on 8 December 2026 from the data files (unit error fixed),
+not in the notebook. They describe the score; they do not change any result.
+
+### E.1 In one sentence (for the talk)
+
+*"The Environmental score is a rating from 0 to 100, published once a year with the annual report, that says how well a firm
+manages its environmental footprint. In our data it tracks closely how much carbon, water and energy a firm uses per dollar of sales
+compared with firms in the same industry."*
+
+### E.2 What an Environmental score is in general
+
+- **A product, not a measurement.** A rating provider (in real life: MSCI, Sustainalytics, LSEG and others) collects data on a firm
+  and turns it into one number with its own method. Each provider chooses what to include and how to weight it.
+- **Typical inputs:** environmental performance (emissions, water, energy, waste), policies and targets, how much the firm discloses,
+  and its exposure to environmental risk (for example a utility running coal plants).
+- **The E in ESG.** The overall ESG score combines E (Environmental), S (Social: employees, customers, supply chain) and
+  G (Governance: board, shareholder rights, accounting).
+- **Relative or absolute.** Many providers score a firm *against its industry peers* (best-in-class). An oil firm can then score
+  high if it is cleaner than other oil firms. Others score absolute risk exposure.
+- **Why investors care.** Two stories. (1) Risk: firms with a poor environmental record face carbon taxes, regulation and lawsuits.
+  (2) Demand: if many investors want green shares, their prices rise. If prices do not yet reflect the score, greener firms could
+  earn more; if they do, nothing extra is left to earn.
+- **Three weaknesses.** Providers disagree (six major raters correlate only 0.38 to 0.71). Scores partly reward *reporting* rather
+  than behaviour. And providers revise past scores (restatement).
+
+### E.3 What the score looks like in our data
+
+The data dictionary only says "0 to 100", with no method. So we describe how it behaves **[post-check]** unless noted.
+
+| Property | What the data show | What it means |
+|---|---|---|
+| Scale | 0 to 100; mean 55.3, median 55.2; half of all scores lie between 43.7 and 67.1 | A "typical" firm scores about 55 |
+| Spread within a year | Standard deviation about 17 points in every year (16.5 to 17.8) | Our unit "1 SD" is about 17 points |
+| Trend over time | The average rises from 51.4 (2012) to 59.3 (2025), about 0.6 points a year | A 60 in 2013 was above average; in 2025 it is about average. That is why we standardise within year |
+| What drives it | Within the same industry and year, it correlates **-0.89** with log carbon per revenue (water and energy: also -0.89) | Higher score = smaller environmental footprint per dollar of sales than peers. Here the score really measures performance |
+| Industry vs region | Almost the same average in every industry (53.5 Retail to 56.7 Energy), but very different by region (45.5 Middle East to 62.1 Europe) | It behaves like an industry-relative score. Region matters a lot: Europe is the greenest region |
+| Link to the other scores | Correlation with Social 0.07 and with Governance 0.10. ESG_Score ≈ 0.37 E + 0.34 S + 0.28 G (fits 94%) | E is its own dimension, about one third of the overall ESG score |
+| Link to the business | No relation to profit margin (0.01), growth (-0.01) or size (0.00) | A green firm is not simply a big or profitable firm, so these cannot explain our Europe result |
+| Persistence | Year-to-year correlation 0.93; a typical yearly change is 4 to 5 points; only 12% of changes exceed 10 points; 85% of all variation is between firms | The score is mostly a stable firm trait, not news. The *change* in the score had no link to returns (see 2.7) |
+| Missing data (notebook) | Carbon, water and energy are missing in 13.2% of rows; mean score 47.2 where missing vs 56.5 where reported. Missing in 22.6% of the lowest-scoring fifth vs 5.6% of the highest **[post-check]** | Firms that do not disclose get lower scores, so disclosure is rewarded |
+| Limits (notebook) | 65 scores at exactly 0 or 100 (7 at 0, 58 at 100) | The scale is capped; differences at the very top are lost |
+| Restated version (notebook) | 35% of the rows were later changed, by 5.7 points on average among those changed; still 0.98 correlated with the original | Small changes, but linked to later returns: hindsight |
+
+### E.4 How we used it, step by step
+
+1. **Which score.** The point-in-time score of fiscal year Y, as first published (between 31 March and 31 May of Y+1). It is known on
+   1 July of Y+1, when the investor decides. We never used the restated score for decisions.
+2. **Standardise within year.** Score minus that year's average, divided by that year's standard deviation (about 17). A
+   standardised score of +1 means "17 points above the average firm of that year". This removes the upward drift.
+3. **Compare with peers.** Each firm is compared only with firms of the same industry in the same year (industry-by-year effects),
+   region by region. So a European Utility is compared with other European Utilities of the same year.
+4. **Link to returns.** We regressed the next 12-month excess return (July Y+1 to June Y+2) on the standardised score. The slope is
+   the extra return per 17 points of score.
+5. **Restated comparison.** The same with the restated score, to show what hindsight does (+4.88 instead of +3.08 in Europe).
+6. **The floor in the backtest.** Before ranking on the forecast, we removed firms below the 50th or the 80th percentile of that
+   year's score. The 50th percentile is about 54 to 58 points; the 80th about 69 to 72 **[post-check]**. Because Europe is the
+   greenest region, 32% of European firm-years pass the 80th floor vs 20% overall, so the floor tilts the portfolio towards Europe.
+
+### E.5 Reading +3.08, with an example
+
+Take two European firms in the same industry, say Manufacturing, at formation on 1 July 2022 (fiscal year 2021: average score 57.1,
+standard deviation 17.1).
+
+- Firm A has an Environmental score of 74: one standard deviation above average.
+- Firm B has 57: exactly average.
+
+Our estimate says firm A earned **on average about 3.08 percentage points more excess return** from July 2022 to June 2023 than firm
+B. If European Manufacturing firms earned 20% that year, A-type firms earned about 23%, B-type about 20%.
+
+Three caveats in the same breath:
+
+- **An average over many firms.** Single firms' returns miss by about 30 points a year, so a 3-point tilt only shows across many firms.
+- **Uncertain.** The 95% interval is 1.2 to 5.0 points, and with the four years as the unit p is 0.09: plausible, not proven.
+- **An association.** It shows that greener firms earned more; it does not show that being greener *caused* it.
+
+### E.6 What the score is not
+
+- **Not a return forecast on its own.** Pooled over all regions it has no link to later returns (-0.12 before 2021, +0.63 from 2021,
+  both zero). Only Europe from 2021 stands out.
+- **Not comparable across providers.** Another provider might rank the same firms differently.
+- **Not size or profitability in disguise.** It is unrelated to both in this data, and the Europe result stays at +3.06 with a size
+  control **[post-check]**.
+- **Not the same in every region.** Europe averages 62 and the Middle East 46. That is why we compare firms within their region and
+  industry, never across.
+
+### E.7 Questions about the score you may get
+
+**E.7.1 What does the Environmental score actually measure?** In our data, mainly the environmental footprint relative to industry peers:
+within the same industry and year, it moves almost one-for-one (-0.89) with carbon, water and energy per dollar of sales. It is also
+lower for firms that do not disclose those figures.
+
+**E.7.2 Why standardise it?** The average rises by about 0.6 points a year, so a raw 60 means different things in 2013 and 2025.
+Standardising within year compares each firm with the firms of the same year, in a unit that is the same every year (about 17 points).
+
+**E.7.3 Why "per standard deviation" and not "per point"?** Because it makes the effect easy to read: one SD is the step from an average
+firm to a clearly green one. Per point it would be 3.08 / 17 ≈ 0.18 percentage points.
+
+**E.7.4 Is a high score just a European effect?** Partly in levels: Europe is the greenest region (62.1 on average). But our estimate
+compares European firms only with other European firms of the same industry and year. The +3.08 is about *greener than European
+peers*, not about being European.
+
+**E.7.5 Could a firm game its score?** In real life, yes, partly by reporting more (greenwashing). In our data the non-disclosers
+score lower, which hints at that. But the strong link to actual carbon intensity (-0.89) shows the score is mostly driven by
+real performance here.
+
+**E.7.6 Why did you use E and not the overall ESG score?** The handout prescribes E for task (c). It is also the most concrete pillar:
+it is tied to measurable quantities (carbon, water, energy). E, S and G are almost unrelated (correlations 0.07 to 0.10), so the
+overall score would mix three different things.
+
+### E.8 Words to use and to avoid
+
+| Say | Avoid |
+|---|---|
+| "is associated with", "went with" | "causes", "drives" |
+| "about 17 points above its peers" | "a good company", "a sustainable company" |
+| "the score as first published (point-in-time)" | "the ESG data" (which version?) |
+| "plausible, not proven", "in one of 14 groups" | "ESG pays", "green firms outperform" |
+| "the provider's score in this dataset" | "the firm's true environmental quality" |
+
+---
+
 ## 1. The 20 questions to drill first
 
 **1.1 One sentence: your answer to the committee, and the biggest caveat?**
